@@ -1,0 +1,77 @@
+{
+  "_comment": "Replace these sample postings with your real listings, or point seed_jobs.py at your own file. Companies here are fictional examples.",
+  "jobs": [
+    {
+      "title": "Python Backend Engineer",
+      "company": "Acme Cloud",
+      "location": "Bengaluru, India",
+      "employment_type": "Full-time",
+      "description": "Build and scale REST APIs that power our job marketplace. You will design PostgreSQL schemas, write tested Flask services, and deploy with Docker.",
+      "requirements": "2+ years with Python and Flask. Strong SQL and REST API design. Experience with Docker and Git.",
+      "experience_years": 2,
+      "salary_min": 900000,
+      "salary_max": 1500000,
+      "skills": ["Python", "Flask", "PostgreSQL", "REST API", "Docker", "Git"]
+    },
+    {
+      "title": "Frontend React Developer",
+      "company": "PixelWorks Studio",
+      "location": "Remote",
+      "employment_type": "Full-time",
+      "description": "Own customer-facing screens in React and TypeScript. Collaborate with designers to ship accessible, responsive interfaces backed by a Flask API.",
+      "requirements": "1-3 years of React and TypeScript. Solid HTML, CSS, and REST API integration. Git workflow experience.",
+      "experience_years": 2,
+      "salary_min": 700000,
+      "salary_max": 1200000,
+      "skills": ["React", "TypeScript", "JavaScript", "HTML", "CSS", "REST API", "Git"]
+    },
+    {
+      "title": "Data Analyst",
+      "company": "DataForge",
+      "location": "Hybrid — Pune, India",
+      "employment_type": "Full-time",
+      "description": "Turn product and hiring data into clear dashboards and reports. Partner with product teams to define metrics and answer business questions.",
+      "requirements": "Strong SQL and Excel. Experience with Python, pandas, and Power BI or Tableau. Good communication skills.",
+      "experience_years": 1,
+      "salary_min": 600000,
+      "salary_max": 1000000,
+      "skills": ["SQL", "Python", "pandas", "Data Analysis", "Power BI", "Tableau", "Excel"]
+    },
+    {
+      "title": "DevOps Engineer",
+      "company": "Brightline Systems",
+      "location": "Hyderabad, India",
+      "employment_type": "Full-time",
+      "description": "Automate builds and deployments, manage cloud infrastructure, and improve reliability across our services.",
+      "requirements": "3+ years with Linux, Docker, and CI/CD. Hands-on AWS or Azure experience. Kubernetes and Terraform a plus.",
+      "experience_years": 3,
+      "salary_min": 1200000,
+      "salary_max": 2000000,
+      "skills": ["Linux", "Docker", "Kubernetes", "AWS", "CI/CD", "Terraform", "Git"]
+    },
+    {
+      "title": "Machine Learning Intern",
+      "company": "Northstar Labs",
+      "location": "Remote",
+      "employment_type": "Internship",
+      "description": "Work with the screening team to evaluate text-matching models and build small, well-documented experiments in Python.",
+      "requirements": "Coursework in Machine Learning or NLP. Comfortable with Python, pandas, and Scikit-learn. Curiosity and clear writing.",
+      "experience_years": 0,
+      "salary_min": 20000,
+      "salary_max": 35000,
+      "skills": ["Python", "Machine Learning", "NLP", "Scikit-learn", "pandas", "NumPy"]
+    },
+    {
+      "title": "Product Designer",
+      "company": "PixelWorks Studio",
+      "location": "Mumbai, India",
+      "employment_type": "Contract",
+      "description": "Design end-to-end flows for web products, from wireframes to polished Figma prototypes, and partner closely with engineers.",
+      "requirements": "Portfolio of shipped web work. Strong Figma skills. Experience with design systems and user research.",
+      "experience_years": 2,
+      "salary_min": 800000,
+      "salary_max": 1400000,
+      "skills": ["Figma", "HTML", "CSS"]
+    }
+  ]
+}
