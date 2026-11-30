@@ -6,13 +6,6 @@ from dotenv import load_dotenv
 ROOT_DIR = Path(__file__).resolve().parent
 load_dotenv(ROOT_DIR.parent / ".env")
 
-database_url = os.getenv(
-    "DATABASE_URL",
-    "postgresql+psycopg://postgres:postgres@localhost:5432/job_portal",
-)
-if database_url.startswith("postgresql://"):
-    database_url = database_url.replace("postgresql://", "postgresql+psycopg://", 1)
-
 upload_folder = Path(os.getenv("UPLOAD_FOLDER", ROOT_DIR / "uploads"))
 if not upload_folder.is_absolute():
     upload_folder = ROOT_DIR.parent / upload_folder
@@ -21,7 +14,10 @@ if not upload_folder.is_absolute():
 class Config:
     SECRET_KEY = os.getenv("SECRET_KEY")
     JWT_SECRET_KEY = os.getenv("JWT_SECRET_KEY")
-    SQLALCHEMY_DATABASE_URI = database_url
+    SQLALCHEMY_DATABASE_URI = os.getenv(
+        "DATABASE_URL",
+        "postgresql+psycopg://postgres:postgres@localhost:5432/job_portal",
+    )
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     MAX_CONTENT_LENGTH = int(os.getenv("MAX_UPLOAD_BYTES", str(10 * 1024 * 1024)))
     UPLOAD_FOLDER = upload_folder

@@ -95,7 +95,7 @@ npm install
 npm run dev
 ```
 
-The Vite development server runs on `http://localhost:5173`. Configure `VITE_API_BASE_URL` if the API is hosted somewhere other than `http://localhost:5000/api`.
+The Vite development server runs on `http://localhost:5173` and proxies `/api` to the local backend. If the frontend and API are deployed separately, set `VITE_API_BASE_URL` in the **frontend hosting provider's build environment** to the backend's public URL ending in `/api` (for example, `https://your-backend.example.com/api`), then rebuild and redeploy the frontend. The project-root `.env` configures the backend; Vite does not read it when building the frontend.
 
 ## API overview
 
@@ -177,6 +177,7 @@ npm run build
 ## Production deployment checklist
 
 - Set strong separate signing keys, production PostgreSQL credentials, restrictive `CORS_ORIGINS`, and `AUTO_CREATE_TABLES=false`.
+- For a separately hosted frontend, set `VITE_API_BASE_URL` in the frontend build environment to the backend origin plus `/api`, and redeploy the frontend after changing it. Set the backend's `CORS_ORIGINS` to include the frontend's public origin.
 - Run behind HTTPS and a production WSGI server (for example gunicorn); do not use Flask's development server in production.
 - Use a private, persistent object store or volume for resumes, malware scanning, retention/deletion policy, backups, and access auditing.
 - Add database migrations, email verification/password reset, rate limits, CSRF protections if moving to cookies, monitoring, log redaction, and operational backups.
