@@ -42,6 +42,13 @@ def auth(token):
     return {"Authorization": f"Bearer {token}"}
 
 
+def test_root_route_points_to_health_check(client):
+    response = client.get("/")
+
+    assert response.status_code == 200
+    assert response.json == {"service": "HireSmart API", "health": "/api/health"}
+
+
 def test_registration_login_and_role_protection(client):
     token = register(client, "seeker@example.test", "seeker", full_name="Alex Morgan")
     profile = client.get("/api/seeker/profile", headers=auth(token))

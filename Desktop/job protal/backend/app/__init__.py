@@ -43,6 +43,10 @@ def create_app(test_config=None):
     app.register_blueprint(hr_bp, url_prefix="/api/hr")
     app.register_blueprint(admin_bp, url_prefix="/api/admin")
 
+    @app.get("/")
+    def index():
+        return jsonify({"service": "HireSmart API", "health": "/api/health"})
+
     @app.get("/api/health")
     def health():
         db.session.execute(text("SELECT 1"))
