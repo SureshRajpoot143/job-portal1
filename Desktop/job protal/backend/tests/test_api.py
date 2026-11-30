@@ -49,6 +49,16 @@ def test_root_route_points_to_health_check(client):
     assert response.json == {"service": "HireSmart API", "health": "/api/health"}
 
 
+def test_api_cors_allows_frontend_credentials(client):
+    response = client.get(
+        "/api/health",
+        headers={"Origin": "https://hiresmart-ai-vecc.onrender.com"},
+    )
+
+    assert response.headers["Access-Control-Allow-Origin"] == "https://hiresmart-ai-vecc.onrender.com"
+    assert response.headers["Access-Control-Allow-Credentials"] == "true"
+
+
 def test_registration_login_and_role_protection(client):
     token = register(client, "seeker@example.test", "seeker", full_name="Alex Morgan")
     profile = client.get("/api/seeker/profile", headers=auth(token))
