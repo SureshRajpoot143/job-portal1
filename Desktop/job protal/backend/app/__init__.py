@@ -20,7 +20,14 @@ def create_app(test_config=None):
         or app.config["SECRET_KEY"] == app.config["JWT_SECRET_KEY"]
     ):
         raise RuntimeError("Set distinct, random SECRET_KEY and JWT_SECRET_KEY values of at least 32 characters.")
-    app.config["CORS_ORIGINS"] = [origin.strip() for origin in app.config["CORS_ORIGINS"] if origin.strip()]
+    app.config["CORS_ORIGINS"] = list(dict.fromkeys(
+        origin.strip()
+        for origin in [
+            *app.config["CORS_ORIGINS"],
+            "https://hiresmart-ai-vecc.onrender.com",
+        ]
+        if origin.strip()
+    ))
 
     db.init_app(app)
     jwt.init_app(app)

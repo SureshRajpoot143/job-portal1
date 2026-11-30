@@ -1,6 +1,9 @@
 import type { Application, EmployerJob, Job } from "./types";
 
-const API_BASE = (import.meta.env.VITE_API_BASE_URL ?? "/api").replace(/\/$/, "");
+const DEFAULT_API_BASE = import.meta.env.PROD
+  ? "https://joke-genrate-langgraph-2.onrender.com/api"
+  : "/api";
+const API_BASE = (import.meta.env.VITE_API_BASE_URL ?? DEFAULT_API_BASE).replace(/\/$/, "");
 
 export class ApiError extends Error {
   status: number;
